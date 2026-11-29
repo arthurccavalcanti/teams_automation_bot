@@ -1,0 +1,9 @@
+{
+  "name": "bot-teams-cursor-bridge",
+  "private": true,
+  "type": "module",
+  "description": "Ponte Python -> @cursor/sdk usada quando o provedor LLM eh o Cursor",
+  "dependencies": {
+    "@cursor/sdk": "^1.4.1"
+  }
+}
