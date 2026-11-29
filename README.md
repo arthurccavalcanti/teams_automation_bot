@@ -1,45 +1,46 @@
 # Teams Bot - Pipeline de Documentação e Integração com Atlassian
 
-> Bot do Microsoft Teams para automatizar documentação de código e fluxos de desenvolvimento
+### App auto-hospedado que gerencia pipelines de atualização de documentação via LLM.
 
-App auto-hospedado que gerencia pipelines de atualização de documentação via LLM.
+> Bot do Microsoft Teams para automatizar documentação de código e fluxos de desenvolvimento
 
 ![](./docs/demo_gifs/jira_bitbucket_integration.gif)
 
 Conecta com repositórios do Bitbucket e auxilia na organização e automação de documentação técnica.
 
 Expõe integrações de serviços do Jira/Bitbucket/Confluence via chat do Teams.
-- Interação com usuário via AdaptiveCards
+
 
 ---
-### Integração LLM
+## Integração LLM
 
 ![](./docs/demo_gifs/query_service.gif)
 
-Interface agnóstica de provedor via `litellm`
+Interface agnóstica a provedor via `litellm`
 
-Conversas sem estado (stateless chats)
+> CRUD, autenticação e configuração de usuários via API REST
 
 - Consome documentação do Confluence via llama-index para gerar rascunhos e tirar dúvidas
 - Map reduce para limitar janela de contexto
 - Observabilidade e controle de consumo de tokens por usuário
 
-> CRUD, autenticação e configuração de usuários via API REST
 
 ---
-### Estrutura de Documentação
+## Estrutura de Documentação
 
 O bot cria/edita páginas organizadas por funcionalidades (features/serviços)
 
 ![](./docs/demo_gifs/service_creation.gif)
 
-Cada repositório do Bitbucket é vinculado a um espaço no Confluence:
-- Cada espaço está vinculado a um ou mais serviços:
-    - Cada serviço está vinculado a uma ou mais páginas de documentação
+Cada **repositório** do Bitbucket é vinculado a um espaço no Confluence:
+- Cada **espaço** está vinculado a um ou mais serviços:
+    - Cada **serviço** está vinculado a uma ou mais páginas de documentação
 
 A estrutura dos projetos e das documentações é armazenada em páginas no próprio Confluence.
 
+
 > As páginas do Confluence são a única fonte de verdade para quais documentações pertencem a quais projetos/repositórios
+
 
 Durante a execução da pipeline, o usuário pode criar espaços/serviços/páginas novas e atualizar o mapeamento.
 
@@ -48,7 +49,7 @@ Isso permite que o mapeamento entre repositórios e documentação seja montado 
 Para gerar a estrutura de páginas dinamicamente, executar `deploy/scripts/setup_confluence.py`
 
 ---
-### Pipeline
+## Pipeline
 
 ![](./docs/demo_gifs/pipeline.gif)
 
@@ -80,9 +81,9 @@ do Usuário              |
     - Se aprovado, rascunho é publicado no Espaço e na página Confluence associada ao repositório/feature
 
 ---
-### Detalhes de implementação
+## Detalhes de implementação
 
-#### Armazenamento
+### Armazenamento
 
 SQLite armazena 
 - dados de usuário
@@ -92,7 +93,7 @@ SQLite armazena
 Redis armazena execuções da Pipeline (TTL configurável)
 
 
-#### Bot
+### Bot
 
 - Bot recebe mensagens via API Rest: Teams -> Azure -> Bot HTTP Endpoint
 - Integração com Atlassian via clientes HTTP
@@ -105,7 +106,7 @@ Redis armazena execuções da Pipeline (TTL configurável)
 
 
 ---
-### Setup
+## Setup
 
 1. [Atlassian](docs/setup/atlassian/ATLASSIAN.md)
 2. [Confluence](docs/setup/atlassian/CONFLUENCE.MD)
